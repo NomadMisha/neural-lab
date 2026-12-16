@@ -51,9 +51,6 @@ def build():
         public = ','.join(sorted(exports.get(name, set())))
         js += 'registry["'+name+'"] = (()=>{\n'+content+'\nreturn {'+public+'}\n})();\n'
     js = js.replace('mark.svg', mark)
-    # The portable copy already ships with the project files beside it.
-    js = re.sub(r'<a class="btn" href="Neural-Lab-source.zip".*?</a>',
-                '<span class="meta">Исходники находятся в папке dist распакованного проекта.</span>', js)
     css = '\n'.join((dist / 'style' / name).read_text() for name in
                     ['system.css', 'desk.css', 'views.css', 'typography.css', 'study.css', 'glossary.css'])
     css = re.sub(r'url\(\.\./fonts/(.+?)\)',

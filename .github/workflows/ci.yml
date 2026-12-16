@@ -13,5 +13,6 @@ jobs:
       - run: node --version && node --test tests/*.test.mjs
       - run: find dist -name '*.js' -print0 | xargs -0 -n1 node --check
       - run: python3 scripts/site.py
+      - run: test ! -e _site/Neural-Lab-source.zip && ! grep -q "Скачать исходники" _site/views/notebook.js
       - run: grep -q noindex _site/index.html && grep -q X-Robots-Tag _site/_headers
       - run: python3 scripts/export.py && unzip -tq dist/Neural-Lab-source.zip
