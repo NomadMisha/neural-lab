@@ -1,0 +1,55 @@
+/* No independent font metrics or line box on an annotated word. */
+/* Let the diagram receive drags through empty space, but keep the term clickable. */
+.hero-text .gl-term{pointer-events:auto}
+.gl-term{cursor:pointer;touch-action:manipulation;transition:color .15s}
+.gl-tail{white-space:nowrap}
+.gl-tail:after{
+ content:"";display:inline-block;width:clamp(2.5px,.18em,3.5px);aspect-ratio:1;
+ margin-inline:2px 1px;vertical-align:.65em;border-radius:50%;
+ background:#9295a6;transition:background-color .15s
+}
+.contrast .gl-tail:after{background:#c9cbd6}
+.gl-term:is([aria-expanded=true],:focus-visible),.gl-result[aria-expanded=true]{color:var(--accent)}
+.gl-term:is([aria-expanded=true],:focus-visible) .gl-tail:after{background:var(--accent)}
+@media(hover:hover){
+ .gl-term:hover{color:var(--accent)}
+ .gl-term:hover .gl-tail:after{background:var(--accent)}
+}
+.science-note{
+ position:fixed;inset:auto;z-index:90;box-sizing:border-box;margin:0;
+ background:var(--raised);border:1px solid var(--edge);border-radius:9px;
+ color:var(--ink);padding:17px 19px 16px;overflow:auto;overscroll-behavior:contain;
+ font:380 1rem/1.48 var(--ui);font-kerning:normal;overflow-wrap:anywhere;
+ box-shadow:0 10px 28px #0004;text-align:left;outline:none
+}
+.science-note::backdrop{background:transparent;pointer-events:none}
+.gl-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.gl-top h3{font:640 1.21rem/1.22 var(--display);letter-spacing:normal}
+.gl-close{margin:-8px -10px 0 0}
+.gl-en{font-size:.875rem;line-height:1.35;color:var(--muted);margin-top:5px}
+.science-note p{font-size:1rem;margin:12px 0 0;color:var(--ink);line-height:1.5;text-wrap:pretty}
+.science-note .gl-example,.science-note details p{color:var(--sub);font-size:.94rem;margin-top:8px}
+.gl-example span{color:var(--ink);font-weight:490}
+.science-note details{border:0}
+.science-note summary,.gl-related button,.gl-back{font:430 .91rem/1.35 var(--ui);color:var(--accent);text-align:left}
+.science-note summary{justify-content:flex-start;cursor:pointer;padding:12px 0 7px;gap:8px}
+.science-note summary:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:translateY(-2px) rotate(45deg)}
+.science-note details[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.science-note details[open]{padding-bottom:10px}
+.gl-formula{margin-top:12px;color:var(--lit);font-variant-numeric:tabular-nums;font-style:oblique 9deg}
+.gl-fig{display:block;width:100%;margin:12px auto 0;color:var(--sub)}
+.gl-fig text{font:14px var(--ui)}
+.gl-related{display:flex;gap:2px 14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:9px;margin-top:4px}
+.gl-related button,.gl-back{padding:4px 0}
+.gl-back{margin-bottom:6px}
+.gl-related button:hover,.gl-back:hover,.science-note summary:hover{color:var(--lit)}
+.gl-result{width:100%;text-align:left}
+.gl-result small{display:block;color:var(--muted);margin-top:4px;font-size:.86rem}
+#results .gl-result .meta{color:var(--accent)}
+.gl-reading{white-space:pre-wrap;overflow-wrap:anywhere}
+.gl-reading h2{margin:16px 0 24px}
+.gl-reading>div{line-height:1.8}
+.notebook [hidden]{display:none}
+@media(pointer:coarse){.gl-related button,.gl-back{min-height:36px}.science-note summary{min-height:42px}}
+@media(prefers-reduced-motion:reduce){.gl-term,.gl-tail:after{transition:none}}
+.still .gl-term,.still .gl-tail:after{transition:none}

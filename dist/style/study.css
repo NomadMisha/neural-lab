@@ -1,0 +1,78 @@
+/* Artwork and layout specific to the desk and the activation graph. */
+.study:not(.contrast){--rule:#2b2d39;--faint:#232531}
+.study:not([data-accent=aqua],[data-accent=amber]){--accent:#bdb0f8;--lit:#dfd9ff}
+.study .rail-item.on:before{display:none}
+.study .instruments:after,.study .skill+.skill:before{display:none}
+.study .desk{container-type:inline-size}
+.study .hero{background:#11131e;min-height:clamp(354px,38cqw,580px);border:0}
+.study.contrast .hero{background:var(--paper)}
+.study .hero h2{font-size:clamp(2rem,4.05cqw,4.25rem);line-height:1.12;margin:22px 0 19px;overflow-wrap:normal}
+.study .hero h2.long{font-size:clamp(1.62rem,3.34cqw,3.15rem)}
+.study .hero-text{max-width:44%}
+.study .eyebrow{font-size:.97rem;line-height:1.42}
+.study .hero .btn{font-size:1rem}
+.study .bench>div:nth-child(odd){border-right:0}
+.study .bench>div{padding-block:25px 28px}
+.study .sect-title{margin-bottom:14px}
+.study .sect-title h2{font-size:clamp(1.23rem,1.9cqw,1.64rem)}
+.study .gallery{grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:-6px}
+.study .skill{background:none;gap:12px;padding:5px 4px}
+.study .skill span{font-size:clamp(.9rem,1.38cqw,1.08rem);line-height:1.33}
+.study .gauge div{font-size:clamp(1.58rem,3.05cqw,2.95rem)}
+.study .gauge svg{display:block}
+.study .reading>.spread{font-size:clamp(.9rem,1.39cqw,1.06rem)}
+.study .run-line,.study .note-line{border:0;padding-block:12px}
+.study .scope .orrery{max-width:min(100%,82vh);margin:auto}
+.study .scope .ib,.study .hero-tools .ib{width:40px;height:40px}
+.study .hero-tools{bottom:7px}
+@media(min-width:761px){
+ .study .machine{inset:1.6% 1.5% 1.6% 39%}
+ .study .hero-text{width:44%}
+}
+@media(max-width:760px){
+ .study .hero-text{max-width:none}
+ .study .hero h2{font-size:clamp(1.9rem,8cqw,2.65rem);margin-block:14px}
+ .study .hero h2.long{font-size:clamp(1.52rem,6cqw,2rem)}
+ .study .hero-tools{bottom:auto;right:4px;top:3px}
+ .study .machine{width:96%}
+ .study .skill span{font-size:clamp(.75rem,3.25vw,.94rem)}
+ .study .gallery{margin-inline:-10px}
+ .study .sect-title .link{font-size:.87rem}
+ .study .sect-title h2{font-size:1.22rem}
+ .study .hero .btn{padding-inline:14px}
+}
+.study #plot svg{display:block;user-select:none}
+.study .workbench{border-bottom:0}
+.study .controls{border:0;align-content:start}
+.study .tangent{display:flex;gap:12px;align-items:center;cursor:pointer;min-height:38px}
+.study .tangent input{width:18px;height:18px;margin:0;accent-color:var(--copper)}
+.study .range output{color:var(--copper)}
+.study .range input{--tone:var(--copper)}
+.study #expression{padding:0;background:none;border:0;display:flex;align-items:center;gap:6px 32px;flex-wrap:wrap;font-size:clamp(1rem,1.44vw,1.34rem);color:var(--lit);font-style:oblique 9deg}
+.study #expression span{display:flex;gap:12px;align-items:center}
+.study #expression span:before{content:'';height:2px;width:26px;background:currentColor}
+.study #expression span+span{color:var(--copper)}
+@media(min-width:851px) and (max-width:1170px){.study .plot-sheet{padding-right:0}.study .workbench{grid-template-columns:minmax(0,1fr) 235px}}
+@media(max-width:850px){.study .controls{grid-template-columns:1fr 1fr;gap:12px 30px;padding-top:6px}.study .controls .cap,.study .controls #params{grid-column:1}.study .tangent{grid-column:2;grid-row:1}.study .controls .small{grid-column:2;grid-row:2}}
+@media(max-width:600px){.study .controls{display:flex;flex-direction:column}.study .plot-sheet{gap:14px}.study .controls .small{font-size:.94rem}}
+/* Leave a narrow uninked margin around the variable and its subscript. */
+.study .ink-tag :is(path,text){paint-order:stroke fill;stroke:#11131e;stroke-linejoin:round;stroke-width:4px}
+.study .ink-tag text{font-size:14px}
+.study .scope .ink-tag :is(path,text){stroke:var(--panel)}
+.study .scope .layers button.active{background:var(--accent);color:#141123}
+.study .tangent input{
+ appearance:none;border-radius:4px;padding:0;flex:none;background:transparent;
+ border:1px solid var(--muted);display:grid;place-items:center;cursor:pointer
+}
+.study .tangent input:checked{background:var(--copper);border-color:var(--copper)}
+.study .tangent input:checked:before{content:'';width:9px;height:5px;border:solid var(--paper);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.study .skill{align-content:start}
+.study .skill span{justify-self:center}
+@container (min-width:761px) and (max-width:900px){
+ .study .skill span{max-width:8em}
+ .study .reading .spread{flex-direction:column;align-items:start;gap:0}
+ .study .reading{gap:10px}
+ .study .progress-body{gap:19px}
+ .study .gauge{width:51%}
+}
+@media(max-width:360px){.study .hero h2{font-size:1.8rem}.study .hero h2.long{font-size:1.6rem}}

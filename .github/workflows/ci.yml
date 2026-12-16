@@ -1,0 +1,17 @@
+name: Neural Lab
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: node --version && node --test tests/*.test.mjs
+      - run: find dist -name '*.js' -print0 | xargs -0 -n1 node --check
+      - run: python3 scripts/site.py
+      - run: grep -q noindex _site/index.html && grep -q X-Robots-Tag _site/_headers
+      - run: python3 scripts/export.py && unzip -tq dist/Neural-Lab-source.zip

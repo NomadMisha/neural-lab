@@ -1,0 +1,167 @@
+/* Roboto Flex for text, controls and numerical data. */
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: oblique 0deg 10deg;
+  font-display: swap;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  src: url(../fonts/roboto-flex-cyrillic-full-normal.woff2) format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: oblique 0deg 10deg;
+  font-display: swap;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  src: url(../fonts/roboto-flex-greek-full-normal.woff2) format('woff2');
+  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
+}
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: oblique 0deg 10deg;
+  font-display: swap;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  src: url(../fonts/roboto-flex-latin-full-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Geologica is reserved for titles. */
+@font-face {
+  font-family: 'Geologica';
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geologica-cyrillic-full-normal.woff2) format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Geologica';
+  font-style: oblique 0deg 12deg;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(../fonts/geologica-latin-full-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* Fixed advance for the editable Python source, its highlight layer and console. */
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/roboto-mono-cyrillic-400-normal.woff2) format('woff2');
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face {
+  font-family: 'Roboto Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/roboto-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root.typeset{
+ --ui:'Roboto Flex',Arial,sans-serif;--display:'Geologica',var(--ui);--mono:var(--ui);
+ --code:'Roboto Mono',ui-monospace,monospace;
+ --section-weight:640;--page-weight:660;--lesson-weight:680;
+ font-family:var(--ui);font-weight:380;font-kerning:normal;font-synthesis:none;
+ font-optical-sizing:auto
+}
+/* Keep the native axis mapping for wght, wdth, opsz and slnt.
+   The grade changes ink coverage on small labels without reflow. */
+.typeset :is(h1,h2,h3,h4,.headline,.cap),.typeset .lab-catalog .skill span{
+ font-family:var(--display);color:#fff;font-weight:var(--section-weight);font-variation-settings:'SHRP' 50
+}
+.typeset .headline{font-weight:var(--page-weight)}
+.typeset :is(.rail-item,.link,.search,.profile){font-weight:410;font-stretch:98%}
+.typeset :is(.btn,.layers button){font-weight:480}
+.typeset :is(.group-label,.meta,.demo,.eyebrow,.lesson-meta,kbd,svg text){
+ font-weight:420;font-stretch:96%;font-variation-settings:'GRAD' 12
+}
+.typeset .desk .skill span{font-weight:420;font-stretch:98%}
+.typeset .hero h2,.typeset .reader .headline{font-weight:var(--lesson-weight)}
+.typeset .gauge div{font-family:var(--ui);font-weight:350}
+.typeset :is(.score,.metric,output){font-weight:410}
+.typeset .brand{font-family:var(--ui);font-size:1.48rem;font-weight:560;font-stretch:104%;letter-spacing:normal}
+.typeset:not(.contrast){--ink:#f2f1ef;--sub:#c4c5d1;--muted:#a0a3b8;}
+.typeset :is(h1,h2,h3,h4,.headline,.rail-item,.group-label,.btn,.cap,.eyebrow,kbd,.skill span,.gauge div),
+.typeset header h1,.typeset .hero h2{letter-spacing:normal}
+.typeset .rail-item{font-size:.98rem;line-height:1.35}
+.typeset :is(.cap,.eyebrow,.group-label){text-transform:none}
+.typeset .group-label{font-size:.86rem;color:var(--muted)}
+.typeset .cap{font-size:1.0625rem}
+.typeset :is(.btn,.profile){font-size:.96rem}
+.typeset :is(.mono,.meta,.reading,.gauge,.eyebrow,.lesson-meta,output,.formula,svg text){font-variant-numeric:tabular-nums}
+.typeset :is(.search,.link){font-size:.94rem}
+.typeset .meta{font-size:.85rem}
+.typeset .run-line .metric{font-size:.95rem}
+@media(max-width:1220px){.typeset .rail-item{font-size:.94rem}.typeset .brand{font-size:1.33rem}}
+.typeset .plot-sheet .headline{font-size:clamp(1.47rem,2.28vw,2.4rem);line-height:1.2}
+.typeset .controls .small{font-size:1rem;line-height:1.58;max-width:34em}
+.typeset .range{font-size:1rem}
+
+/* Editorial hierarchy: lesson names, captions, prose and lists. */
+.typeset .headline{line-height:1.19}
+.typeset .reader .headline{font-size:clamp(1.8rem,2.8vw,2.85rem);line-height:1.15}
+.typeset .reader .cap,.typeset .ide .cap{
+ font:420 .94rem/1.4 var(--ui);font-stretch:96%;font-variation-settings:'GRAD' 12;
+ font-variant-numeric:tabular-nums;color:var(--muted)
+}
+.typeset .reader .accent.cap{color:var(--accent)}
+.typeset .prose{font-size:1.04rem;line-height:1.65;text-wrap:pretty}
+.typeset .reader .prose{font-size:clamp(1.05rem,1.31vw,1.18rem);max-width:72ch}
+.typeset .reader :is(.figure h2,.quiz h3){line-height:1.3}
+.typeset .reader .figure h2{font-size:clamp(1.14rem,1.65vw,1.48rem)}
+.typeset .topic,.typeset summary,.typeset .atlas-parts button,.typeset .tabs button{
+ font-weight:410;font-stretch:98%;line-height:1.42;font-variant-numeric:tabular-nums
+}
+.typeset .topic .flex{hyphens:auto;overflow-wrap:anywhere}
+.typeset .topic.on,.typeset .tabs .on,.typeset .atlas-parts button.active{font-variation-settings:'GRAD' 55}
+.typeset .lab-catalog .skill span{font-size:clamp(1.14rem,1.52vw,1.4rem);line-height:1.25}
+.typeset .lab-catalog p{font-size:.96rem;line-height:1.55;text-wrap:pretty}
+.typeset .atlas-parts button{overflow-wrap:anywhere}
+.typeset .entry span{font-weight:470;line-height:1.4}
+.typeset .entry small,.typeset .legend,.typeset .field,.typeset .select{font-variant-numeric:tabular-nums}
+.typeset .notebook .headline{font-size:clamp(1.5rem,2.22vw,2.3rem)}
+.typeset .controls .field,.typeset .switchline{line-height:1.45}
+
+/* Measurements and labels stay aligned across updates. */
+.typeset .stats>div>div{
+ font-family:var(--ui);font-weight:410;letter-spacing:normal;
+ font-variant-numeric:tabular-nums;white-space:nowrap
+}
+.typeset .formula{font-family:var(--ui);font-style:oblique 9deg;font-weight:400}
+.typeset .formula:not(#expression){line-height:1.6}
+.typeset table{font-size:.94rem}
+.typeset th{font-weight:520;color:var(--sub)}
+.typeset td{font-family:var(--ui);font-weight:400;white-space:nowrap}
+.typeset .legend{font-size:.88rem}
+.typeset .range output{white-space:nowrap}
+.typeset #toast{font-size:.96rem;font-weight:420;line-height:1.45}
+.typeset #results .note-line{line-height:1.4}
+.typeset .modal-head h2{line-height:1.26;overflow-wrap:anywhere}
+
+/* The textarea and its syntax overlay must use identical glyph metrics. */
+.typeset .source>*,.typeset #console,.typeset .ide .formula,.typeset code{
+ font-family:var(--code);font-weight:400;font-style:normal;
+ font-variant-ligatures:none;font-kerning:none;font-stretch:normal;letter-spacing:normal
+}
+.typeset #gutter{color:var(--muted)}
+.typeset .ide .formula{font-size:.9rem}
+.typeset .ide .editor-bar .small:not(.mono){font-family:var(--display);font-weight:var(--section-weight);font-size:1rem;color:white}
+.typeset .ide h2{overflow-wrap:anywhere}
+@media(max-width:1160px){
+ .typeset .btn.sm{font-size:.89rem}
+ .typeset .ide h2{font-size:1.25rem}
+ .typeset .atlas-parts button{font-size:.9rem}
+}
+@media(max-width:650px){
+ .typeset .actions .btn{font-size:.9rem}
+ .typeset .headline,.typeset .reader .headline{font-size:clamp(1.42rem,6.3vw,1.8rem)}
+ .typeset .topic,.typeset summary{font-size:.93rem}
+ .typeset .tabs{column-gap:16px}
+ .typeset header h1{min-width:0;white-space:normal;text-wrap:balance;line-height:1.13}
+}

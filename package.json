@@ -1,0 +1,9 @@
+{
+  "name": "neural-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "export": "python3 scripts/export.py"
+  }
+}
