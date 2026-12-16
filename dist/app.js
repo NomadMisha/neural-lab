@@ -1,5 +1,5 @@
 import {$,$$,icon,link,act,ib,esc,mount,sections,modal,closeModal,go,toast} from './ui/kit.js'
-import {state as s,prefs,save} from './store.js'
+import {state as s,prefs,save,demoMode} from './store.js'
 import {desk,inspect,toggleBookmark} from './views/desk.js'
 import {lessons} from './views/syllabus.js'
 import {tools,svg,dot,spark,rep} from './science/plates.js'
@@ -24,7 +24,7 @@ function shell(){
  <nav aria-label="Разделы">${nav('desk')}
  <div class="group-label">Обучение</div>${['academy','lab','atlas','python'].map(nav).join('')}
  <div class="group-label">Исследования</div>${['experiments','data','models','journal'].map(nav).join('')}
- <div class="rail-bottom">${nav('settings')}${act('demo',icon('info',17)+'<span>Демоданные</span>','demo','title="Демонстрационные данные" aria-label="Демонстрационные данные"')}</div></nav>`
+ <div class="rail-bottom">${nav('settings')}${act('demo',icon('info',17)+'<span>'+(demoMode?'Выйти из демо':'Деморежим')+'</span>','demo',demoMode?'title="Выйти из демо" aria-label="Выйти из демо"':'title="Деморежим" aria-label="Деморежим"')}</div></nav>`
  $('header').innerHTML=`${ib('menu',innerWidth<=1000?'menu':'pane','Меню разделов','panel-toggle',21)}
  <h1>${sections[current]}</h1><div class="bar-right">
  ${act('search',icon('search',21)+'<span>Поиск</span> <kbd>⌘ K</kbd>','search','aria-label="Поиск"')}
@@ -58,7 +58,15 @@ document.addEventListener('click',e=>{
  case 'inspect':inspect(2,undefined,document.documentElement.classList.contains('study'));break
  case 'close':closeModal();break
  case 'progress':modal('Мой прогресс','<p>В центре шкалы — доля пройденных уроков Академии. Завершите проверочное задание в конце урока, чтобы обновить её. У практикумов и Python свои счётчики.</p>');break
- case 'demo':modal('Демонстрационные данные','<p>В профиле уже есть учебный прогресс, примеры записей и запуски на синтетических выборках. Можно изменять параметры, обучать небольшие сети и сохранять собственные наблюдения. Данные прототипа хранятся в текущем браузере.</p>');break
+ case 'demo':modal(demoMode?'Выход из деморежима':'Демонстрационный режим',`<div class="stack"><p>${demoMode?'Ваш личный прогресс сохранён. После выхода откроется ваш рабочий стол.':'Посмотрите пример профиля с пройденными уроками, записями и экспериментами. Изменения в деморежиме сохраняются отдельно.'}</p>${act('switchMode',demoMode?'Вернуться к обучению':'Включить деморежим','btn primary')}</div>`);break
+ case 'switchMode':{
+  const url=new URL(location.href)
+  if(demoMode)url.searchParams.delete('demo')
+  else url.searchParams.set('demo','1')
+  url.hash='desk'
+  location.assign(url.href)
+  break
+ }
  case 'profile':modal(esc(s.name),`<div class="stack">${link('settings','Настройки профиля','btn')}${link('academy/saved','Закладки · '+s.bookmarks.length,'btn')}${link('journal','Научный журнал','btn')}</div>`);break
  case 'bell':s.seen=true;save();b.classList.add('seen')
  modal('Уведомления',`<div class="stack"><p>Ваш текущий урок в Академии</p>${link('academy/'+s.current,lessons[s.current].title,'btn')}${s.runs[0]?'<p>Последний эксперимент завершён</p>'+link('experiments/run/'+s.runs[0].id,esc(s.runs[0].name),'btn'):''}</div>`);break

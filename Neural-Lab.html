@@ -460,6 +460,10 @@ dialog .stack{grid-template-columns:minmax(0,1fr)}
 .study .desk{container-type:inline-size}
 .study .hero{background:#11131e;min-height:clamp(354px,38cqw,580px);border:0}
 .study.contrast .hero{background:var(--paper)}
+@media(min-width:1800px){
+ .study .hero::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background-color:inherit;box-shadow:0 0 0 100vw var(--banner-fill,#11131e);clip-path:inset(0 -100vw)}
+ .study.contrast .hero{--banner-fill:var(--paper)}
+}
 .study .hero h2{font-size:clamp(2rem,4.05cqw,4.25rem);line-height:1.12;margin:22px 0 19px;overflow-wrap:normal}
 .study .hero h2.long{font-size:clamp(1.62rem,3.34cqw,3.15rem)}
 .study .hero-text{max-width:44%}
@@ -671,14 +675,16 @@ return {$,$$,act,closeModal,date,download,esc,go,ib,icon,link,modal,mount,num,pa
 registry["store.js"] = (()=>{
 const {toast} = registry["ui/kit.js"]
 
-const key='neural-lab.v1'
-const initial={
+const demoMode=new URLSearchParams(location.search).get('demo')==='1'
+const key=demoMode?'neural-lab.demo.v1':'neural-lab.v1'
+const demoInitial={
  name:'Михаил',accent:'iris',annotations:true,motion:true,contrast:false,rail:true,seen:false,
  done:Array.from({length:15},(_,i)=>i),current:15,bookmarks:[],practiced:[0,1,2],solved:[],
  notes:[{id:'one',title:'Влияние скорости обучения',kind:'Гипотеза',body:'При большом шаге градиентного спуска ошибка может колебаться.\n\nПлан проверки\nСравнить две сети с одинаковой инициализацией. В первой взять шаг 0,03, во второй — 0,3. Сравнить кривые потерь после 100 эпох.',time:Date.now()-9600000,demo:true},
  {id:'two',title:'Геометрия скрытых слоёв',kind:'Наблюдение',body:'Прямой на плоскости недостаточно, чтобы разделить два вложенных кольца. После нелинейного преобразования можно искать границу в новом пространстве признаков.',time:Date.now()-2*86400000,demo:true}],
  models:[],runs:[],sets:[],code:{},seeded:false
 }
+const initial=demoMode?demoInitial:{...demoInitial,name:'Ученик',done:[],current:0,practiced:[],notes:[],seeded:true}
 let cached=null
 try{cached=JSON.parse(localStorage.getItem(key))}catch{}
 const state={...initial,...cached}
@@ -692,7 +698,7 @@ function prefs(){
  for(let [cls,v] of [['still',!state.motion],['contrast',state.contrast],['compact',!state.rail]])root.classList.toggle(cls,v)
 }
 
-return {prefs,save,state}
+return {demoMode,prefs,save,state}
 })();
 registry["science/math.js"] = (()=>{
 
@@ -2234,7 +2240,7 @@ function wiring(c,model=null,active=-1){
 return {lossChart,scatter,wiring}
 })();
 registry["views/research.js"] = (()=>{
-const {state:s,save} = registry["store.js"]
+const {state:s,save,demoMode} = registry["store.js"]
 const {icon,link,act,ib,mount,$,$$,range,select,tabs,toast,go,uid,num,esc,date,modal,closeModal,download} = registry["ui/kit.js"]
 const {examples,parseCSV,seedRuns,split,parameters,sizes,predict,startRun} = registry["science/network.js"]
 const {scatter,lossChart,wiring} = registry["science/charts.js"]
@@ -2246,7 +2252,7 @@ const {historyRows} = registry["views/desk.js"]
 
 const demos=examples(),datasets=()=>[...demos,...s.sets]
 const dataset=id=>datasets().find(d=>d.id===id)||demos[0]
-if(!s.seeded){s.runs=seedRuns(demos);s.models=s.runs.slice(0,2).map(r=>({...r,name:r.name+' · MLP'}));s.seeded=true;save()}
+if(demoMode&&!s.seeded){s.runs=seedRuns(demos);s.models=s.runs.slice(0,2).map(r=>({...r,name:r.name+' · MLP'}));s.seeded=true;save()}
 const fmt=v=>num(v*100,1)+' %'
 const options=()=>Object.fromEntries(datasets().map(d=>[d.id,d.name]))
 const legend=()=>'<div class="legend row"><span>Класс 0</span><span>Класс 1</span></div>'
@@ -2663,7 +2669,7 @@ function settings(args,redraw,shell){
  <div><h2>Рабочая среда</h2><div class="stack"><span class="small muted">Цвет управления</span><div class="actions">
  ${[['iris','Ирис','#b5a4ff'],['aqua','Мята','#8fe2cf'],['amber','Абрикос','#ffc297']].map(([k,t,c])=>act('accent:'+k,`<i style="background:${c}"></i>${t}`,'btn swatch',`aria-pressed="${s.accent===k}"`)).join('')}</div>
  ${sw('annotations','Научные аннотации')}${sw('motion','Плавные переходы')}${sw('contrast','Повышенный контраст')}${sw('rail','Подписи в боковом меню на компьютере')}</div></div>
- <div><h2>Данные</h2><div class="stack"><p class="prose">Демонстрационный профиль хранится в текущем браузере. Выгрузка в JSON включает записи, импортированные выборки, запуски, параметры моделей, прогресс и код.</p>
+ <div><h2>Данные</h2><div class="stack"><p class="prose">Личные и демонстрационные данные хранятся в этом браузере отдельно. Выгрузка в JSON включает записи, импортированные выборки, запуски, параметры моделей, прогресс и код.</p>
  <div class="actions">${act('backup',icon('export',18)+'Экспорт JSON')}${act('clearStudy','Обнулить прогресс','link')}</div></div></div>
  <div><h2>Neural Lab</h2><div class="stack"><p class="prose">Визуальный прототип. Интерфейс, научная графика, учебные данные и расчёты разделены по модулям. Исходники включают шрифты, тесты и руководство по интеграции.</p>
  <div><span class="meta">Исходники находятся в папке dist распакованного проекта.</span></div></div></div></section>`)
@@ -3262,7 +3268,7 @@ return {annotations}
 })();
 registry["app.js"] = (()=>{
 const {$,$$,icon,link,act,ib,esc,mount,sections,modal,closeModal,go,toast} = registry["ui/kit.js"]
-const {state:s,prefs,save} = registry["store.js"]
+const {state:s,prefs,save,demoMode} = registry["store.js"]
 const {desk,inspect,toggleBookmark} = registry["views/desk.js"]
 const {lessons} = registry["views/syllabus.js"]
 const {tools,svg,dot,spark,rep} = registry["science/plates.js"]
@@ -3299,7 +3305,7 @@ function shell(){
  <nav aria-label="Разделы">${nav('desk')}
  <div class="group-label">Обучение</div>${['academy','lab','atlas','python'].map(nav).join('')}
  <div class="group-label">Исследования</div>${['experiments','data','models','journal'].map(nav).join('')}
- <div class="rail-bottom">${nav('settings')}${act('demo',icon('info',17)+'<span>Демоданные</span>','demo','title="Демонстрационные данные" aria-label="Демонстрационные данные"')}</div></nav>`
+ <div class="rail-bottom">${nav('settings')}${act('demo',icon('info',17)+'<span>'+(demoMode?'Выйти из демо':'Деморежим')+'</span>','demo',demoMode?'title="Выйти из демо" aria-label="Выйти из демо"':'title="Деморежим" aria-label="Деморежим"')}</div></nav>`
  $('header').innerHTML=`${ib('menu',innerWidth<=1000?'menu':'pane','Меню разделов','panel-toggle',21)}
  <h1>${sections[current]}</h1><div class="bar-right">
  ${act('search',icon('search',21)+'<span>Поиск</span> <kbd>⌘ K</kbd>','search','aria-label="Поиск"')}
@@ -3333,7 +3339,15 @@ document.addEventListener('click',e=>{
  case 'inspect':inspect(2,undefined,document.documentElement.classList.contains('study'));break
  case 'close':closeModal();break
  case 'progress':modal('Мой прогресс','<p>В центре шкалы — доля пройденных уроков Академии. Завершите проверочное задание в конце урока, чтобы обновить её. У практикумов и Python свои счётчики.</p>');break
- case 'demo':modal('Демонстрационные данные','<p>В профиле уже есть учебный прогресс, примеры записей и запуски на синтетических выборках. Можно изменять параметры, обучать небольшие сети и сохранять собственные наблюдения. Данные прототипа хранятся в текущем браузере.</p>');break
+ case 'demo':modal(demoMode?'Выход из деморежима':'Демонстрационный режим',`<div class="stack"><p>${demoMode?'Ваш личный прогресс сохранён. После выхода откроется ваш рабочий стол.':'Посмотрите пример профиля с пройденными уроками, записями и экспериментами. Изменения в деморежиме сохраняются отдельно.'}</p>${act('switchMode',demoMode?'Вернуться к обучению':'Включить деморежим','btn primary')}</div>`);break
+ case 'switchMode':{
+  const url=new URL(location.href)
+  if(demoMode)url.searchParams.delete('demo')
+  else url.searchParams.set('demo','1')
+  url.hash='desk'
+  location.assign(url.href)
+  break
+ }
  case 'profile':modal(esc(s.name),`<div class="stack">${link('settings','Настройки профиля','btn')}${link('academy/saved','Закладки · '+s.bookmarks.length,'btn')}${link('journal','Научный журнал','btn')}</div>`);break
  case 'bell':s.seen=true;save();b.classList.add('seen')
  modal('Уведомления',`<div class="stack"><p>Ваш текущий урок в Академии</p>${link('academy/'+s.current,lessons[s.current].title,'btn')}${s.runs[0]?'<p>Последний эксперимент завершён</p>'+link('experiments/run/'+s.runs[0].id,esc(s.runs[0].name),'btn'):''}</div>`);break

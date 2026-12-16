@@ -1,4 +1,4 @@
-import {state as s,save} from '../store.js'
+import {state as s,save,demoMode} from '../store.js'
 import {icon,link,act,ib,mount,$,$$,range,select,tabs,toast,go,uid,num,esc,date,modal,closeModal,download} from '../ui/kit.js'
 import {examples,parseCSV,seedRuns,split,parameters,sizes,predict,startRun} from '../science/network.js'
 import {scatter,lossChart,wiring} from '../science/charts.js'
@@ -6,7 +6,7 @@ import {historyRows} from './desk.js'
 
 const demos=examples(),datasets=()=>[...demos,...s.sets]
 const dataset=id=>datasets().find(d=>d.id===id)||demos[0]
-if(!s.seeded){s.runs=seedRuns(demos);s.models=s.runs.slice(0,2).map(r=>({...r,name:r.name+' · MLP'}));s.seeded=true;save()}
+if(demoMode&&!s.seeded){s.runs=seedRuns(demos);s.models=s.runs.slice(0,2).map(r=>({...r,name:r.name+' · MLP'}));s.seeded=true;save()}
 const fmt=v=>num(v*100,1)+' %'
 const options=()=>Object.fromEntries(datasets().map(d=>[d.id,d.name]))
 const legend=()=>'<div class="legend row"><span>Класс 0</span><span>Класс 1</span></div>'

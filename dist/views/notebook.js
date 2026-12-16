@@ -91,7 +91,7 @@ export function settings(args,redraw,shell){
  <div><h2>Рабочая среда</h2><div class="stack"><span class="small muted">Цвет управления</span><div class="actions">
  ${[['iris','Ирис','#b5a4ff'],['aqua','Мята','#8fe2cf'],['amber','Абрикос','#ffc297']].map(([k,t,c])=>act('accent:'+k,`<i style="background:${c}"></i>${t}`,'btn swatch',`aria-pressed="${s.accent===k}"`)).join('')}</div>
  ${sw('annotations','Научные аннотации')}${sw('motion','Плавные переходы')}${sw('contrast','Повышенный контраст')}${sw('rail','Подписи в боковом меню на компьютере')}</div></div>
- <div><h2>Данные</h2><div class="stack"><p class="prose">Демонстрационный профиль хранится в текущем браузере. Выгрузка в JSON включает записи, импортированные выборки, запуски, параметры моделей, прогресс и код.</p>
+ <div><h2>Данные</h2><div class="stack"><p class="prose">Личные и демонстрационные данные хранятся в этом браузере отдельно. Выгрузка в JSON включает записи, импортированные выборки, запуски, параметры моделей, прогресс и код.</p>
  <div class="actions">${act('backup',icon('export',18)+'Экспорт JSON')}${act('clearStudy','Обнулить прогресс','link')}</div></div></div>
  <div><h2>Neural Lab</h2><div class="stack"><p class="prose">Визуальный прототип. Интерфейс, научная графика, учебные данные и расчёты разделены по модулям. Исходники включают шрифты, тесты и руководство по интеграции.</p>
  <div><a class="btn" href="Neural-Lab-source.zip" download>${icon('export',18)}Скачать исходники</a></div></div></div></section>`)
