@@ -80,3 +80,32 @@
  .study .gauge{width:51%}
 }
 @media(max-width:360px){.study .hero h2{font-size:1.8rem}.study .hero h2.long{font-size:1.6rem}}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .desk :is(.skill,.run-line):hover .plot-reveal{animation:plot-reveal 1.15s ease-in-out}
+ .desk .skill:hover .vector-copy{animation:vector-copy 1.6s ease-in-out}
+ .desk .skill:hover .vector-result{animation:vector-result 1.6s ease-in-out}
+ @supports (offset-path:path('M0 0L1 1')){
+  .desk .skill:hover .descent-marker{animation:descent-step 1.8s ease-out}
+ }
+}
+@keyframes plot-reveal{
+ from{clip-path:inset(-5% 100% -5% -5%)}
+ to{clip-path:inset(-5%)}
+}
+@keyframes descent-step{
+ 0%{offset-distance:0%;opacity:0}
+ 8%,84%{opacity:1}
+ 90%,100%{offset-distance:100%}
+ 100%{opacity:0}
+}
+@keyframes vector-copy{
+ 0%{transform:translate(0,0);opacity:0}
+ 12%,72%{opacity:1}
+ 52%,100%{transform:translate(var(--dx),var(--dy))}
+ 100%{opacity:0}
+}
+@keyframes vector-result{
+ 0%,42%{clip-path:inset(0 100% 0 0)}
+ 92%,100%{clip-path:inset(0)}
+}
