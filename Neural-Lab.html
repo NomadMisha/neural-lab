@@ -484,8 +484,18 @@ dialog .stack{grid-template-columns:minmax(0,1fr)}
 .study .scope .ib,.study .hero-tools .ib{width:40px;height:40px}
 .study .hero-tools{bottom:7px}
 @media(min-width:761px){
- .study .machine{inset:1.6% 1.5% 1.6% 39%}
+ .study .machine{inset:2.5% 1.5% 2.5% 40%}
  .study .hero-text{width:44%}
+ .study .hero-tools{bottom:14px}
+ .study .desk .bench>div{padding-block:clamp(24px,1.8cqw,32px)}
+ .study .desk .sect-title{margin-bottom:clamp(14px,1cqw,18px)}
+ .study .desk :is(.run-line,.note-line){min-height:54px}
+}
+@container (min-width:1100px){
+ .study .bench{--space:clamp(30px,2.5cqw,44px)}
+ .study .gallery{column-gap:clamp(8px,1cqw,16px)}
+ .study .progress-body{gap:clamp(24px,2.5cqw,44px)}
+ .study .reading{gap:clamp(17px,1.25cqw,22px)}
 }
 @media(max-width:760px){
  .study .hero-text{max-width:none}
