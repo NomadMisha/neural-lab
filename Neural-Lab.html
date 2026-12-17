@@ -1329,7 +1329,14 @@ function desk(args,redraw,shell,review=false){
  ${s.notes.slice(0,3).map(n=>link('journal/'+n.id,`${icon('pen',19)}<span title="${esc(n.title)}" class="flex truncate">${esc(n.title||'Без названия')}</span><span class="meta">${date(n.time)}</span>`,'note-line')).join('')||link('journal/new','Новая запись')}</div>
  </div></section>`)
  const net=orrery($('#orrery'),(i,n)=>inspect(i,n,review),-1,review?drawStudy:null)
- $('[data-a=spin]').onclick=e=>e.currentTarget.classList.toggle('active',net.spin())
+ const spinButton=$('[data-a=spin]')
+ function toggleRotation(){
+  const active=net.spin()
+  spinButton.classList.toggle('active',active)
+  spinButton.setAttribute('aria-pressed',String(active))
+ }
+ spinButton.onclick=toggleRotation
+ toggleRotation()
  return net
 }
 
